@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: dynamic-tara-ed6e6df02e-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-105820-coll-be7dca5ffa13485db0de677fb7fa3298/ # e.g. /infallible-naveen-... dynamic-tara-ed6e6df02e/
+  scaleTargetRef:
+    name: dynamic-tara-ed6e6df02e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: dynamic-tara-ed6e6df02e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
